@@ -12,12 +12,25 @@ if (menuButton && nav) {
     menuButton.textContent = "☰";
   }));
 }
-document.querySelectorAll("[data-service]").forEach(link => {
-  link.addEventListener("click", () => {
-    const select = document.querySelector("#service-select");
-    if (select) select.value = link.dataset.service;
+
+const serviceSelect = document.querySelector("#service-select");
+const seserahanFields = document.querySelector("#seserahan-fields");
+const maharFields = document.querySelector("#mahar-fields");
+
+function updateServiceFields() {
+  const service = serviceSelect?.value || "";
+  if (seserahanFields) seserahanFields.hidden = !(service === "Seserahan" || service === "Seserahan & Mahar");
+  if (maharFields) maharFields.hidden = !(service === "Mahar" || service === "Seserahan & Mahar");
+}
+if (serviceSelect) {
+  serviceSelect.addEventListener("change", updateServiceFields);
+  document.querySelectorAll("[data-service]").forEach(link => {
+    link.addEventListener("click", () => {
+      serviceSelect.value = link.dataset.service;
+      updateServiceFields();
+    });
   });
-});
+}
 const year = document.querySelector("#year");
 if (year) year.textContent = new Date().getFullYear();
 
@@ -26,16 +39,46 @@ if (form) {
   form.addEventListener("submit", event => {
     event.preventDefault();
     const data = new FormData(form);
-    const message = [
-      "Halo Inovy's.id, saya ingin konsultasi/booking.",
+    const value = name => (data.get(name) || "").toString().trim();
+    const lines = [
+      "Halo Inovy's.id, saya ingin melakukan booking.",
       "",
-      "Nama: " + data.get("name"),
-      "WhatsApp: " + data.get("phone"),
-      "Layanan: " + data.get("service"),
-      "Tanggal acara: " + (data.get("date") || "Belum ditentukan"),
-      "Detail: " + (data.get("notes") || "-")
-    ].join("\n");
+      "DATA PELANGGAN",
+      "Nama: " + value("name"),
+      "WhatsApp: " + value("phone"),
+      "Layanan: " + value("service"),
+      "",
+      "DETAIL PESANAN"
+    ];
+    const service = value("service");
+    if (service === "Seserahan" || service === "Seserahan & Mahar") {
+      lines.push(
+        "— SESERAHAN —",
+        "Tipe box: " + (value("boxType") || "-"),
+        "Jumlah box: " + (value("boxQty") || "-"),
+        "Warna bunga: " + (value("flowerColor") || "-"),
+        "Daftar barang: " + (value("items") || "-"),
+        "Request: " + (value("seserahanRequest") || "-"),
+        "Deadline: " + (value("seserahanDeadline") || "-"),
+        "Perkiraan budget: " + (value("seserahanBudget") ? "Rp " + value("seserahanBudget") : "-"),
+        ""
+      );
+    }
+    if (service === "Mahar" || service === "Seserahan & Mahar") {
+      lines.push(
+        "— MAHAR —",
+        "Tipe figura: " + (value("frameType") || "-"),
+        "Nama calon pengantin: " + (value("coupleNames") || "-"),
+        "Tanggal pernikahan: " + (value("weddingDate") || "-"),
+        "Nominal mahar: " + (value("nominal") ? "Rp " + value("nominal") : "-"),
+        "Request desain: " + (value("maharRequest") || "-"),
+        "Deadline: " + (value("maharDeadline") || "-"),
+        "Perkiraan budget: " + (value("maharBudget") ? "Rp " + value("maharBudget") : "-")
+      );
+    }
+    lines.push("", "Mohon informasi ketersediaan jadwal dan estimasi harga. Terima kasih.");
     const whatsappBusinessNumber = "6285643017352";
-    window.open("https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener");
+    const url = "https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+    window.open(url, "_blank", "noopener");
   });
 }
