@@ -65,11 +65,33 @@
       <form class="booking-form" id="booking-form">
         <label>Nama lengkap<input name="name" type="text" placeholder="Nama kamu" required></label>
         <label>Nomor WhatsApp<input name="phone" type="tel" placeholder="08xxxxxxxxxx" required></label>
-        <label>Jenis layanan<select name="service" id="service-select" required><option value="">Pilih layanan</option><option>Seserahan</option><option>Mahar</option><option>Seserahan & Mahar</option></select></label>
-        <label>Rencana tanggal acara<input name="date" type="date"></label>
-        <label class="full-field">Ceritakan kebutuhanmu<textarea name="notes" rows="3" placeholder="Tema warna, jumlah box, desain mahar, dan detail lainnya..."></textarea></label>
-        <button class="button button-dark full-field" type="submit">Kirim melalui WhatsApp <span>↗</span></button>
-        <p class="form-note full-field">Form demo: pesan akan disiapkan melalui WhatsApp, bukan disimpan ke database.</p>
+        <label class="full-field">Jenis layanan<select name="service" id="service-select" required><option value="">Pilih layanan</option><option value="Seserahan">Seserahan</option><option value="Mahar">Mahar</option><option value="Seserahan & Mahar">Seserahan & Mahar</option></select></label>
+        <div class="service-fields full-field" id="seserahan-fields" hidden>
+          <h3>Detail Seserahan</h3>
+          <div class="field-grid">
+            <label>Tipe box<input name="boxType" type="text" placeholder="Contoh: box akrilik, premium"></label>
+            <label>Jumlah box<input name="boxQty" type="number" min="1" placeholder="Jumlah box"></label>
+            <label>Warna bunga<input name="flowerColor" type="text" placeholder="Contoh: dusty pink dan ivory"></label>
+            <label>Deadline pesanan<input name="seserahanDeadline" type="date"></label>
+            <label class="full-field">Daftar barang seserahan<textarea name="items" rows="3" placeholder="Tuliskan barang yang akan ditata..."></textarea></label>
+            <label class="full-field">Request khusus<textarea name="seserahanRequest" rows="2" placeholder="Tema, dekorasi, atau detail lainnya..."></textarea></label>
+            <label>Perkiraan budget (Rp)<input name="seserahanBudget" type="number" min="0" placeholder="Opsional"></label>
+          </div>
+        </div>
+        <div class="service-fields full-field" id="mahar-fields" hidden>
+          <h3>Detail Mahar</h3>
+          <div class="field-grid">
+            <label>Tipe figura<input name="frameType" type="text" placeholder="Contoh: figura minimalis, premium"></label>
+            <label>Nama calon pengantin<input name="coupleNames" type="text" placeholder="Nama kedua calon pengantin"></label>
+            <label>Nominal mahar (Rp)<input name="nominal" type="number" min="0" placeholder="Nominal mahar"></label>
+            <label>Deadline pesanan<input name="maharDeadline" type="date"></label>
+            <label>Tanggal pernikahan<input name="weddingDate" type="date"></label>
+            <label>Perkiraan budget (Rp)<input name="maharBudget" type="number" min="0" placeholder="Opsional"></label>
+            <label class="full-field">Request desain<textarea name="maharRequest" rows="3" placeholder="Warna, konsep, tulisan, dan detail desain..."></textarea></label>
+          </div>
+        </div>
+        <button class="button button-dark full-field" type="submit">Kirim booking melalui WhatsApp <span>↗</span></button>
+        <p class="form-note full-field">Detail pesanan akan dikirim ke WhatsApp Inovy's.id untuk konfirmasi. Penyimpanan database akan ditambahkan pada tahap berikutnya.</p>
       </form>
     </section>
   </main>
