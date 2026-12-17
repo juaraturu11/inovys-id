@@ -6,3 +6,9 @@
 .field-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .field-grid label{min-width:0}
 @media(max-width:430px){.field-grid{grid-template-columns:1fr}.field-grid label{grid-column:1/-1}}
+
+/* Additional Inovy's.id service categories */
+.service-buket{background:#eadfdc}
+.service-craft{background:#e4e2d9}
+.service-akademik{background:#e8e2d8}
+.service-buket .service-symbol,.service-craft .service-symbol,.service-akademik .service-symbol{color:#a98c70}
