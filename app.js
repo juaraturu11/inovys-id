@@ -36,8 +36,16 @@ if (year) year.textContent = new Date().getFullYear();
 
 const form = document.querySelector("#booking-form");
 if (form) {
-  form.addEventListener("submit", event => {
+  form.addEventListener("submit", async event => {
     event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const whatsappWindow = window.open("about:blank", "_blank");
+
+    if (whatsappWindow) {
+      whatsappWindow.document.write("<p style='font-family:sans-serif;padding:30px'>Sedang memproses booking Inovy's.id...</p>");
+    }
     const data = new FormData(form);
     const value = name => (data.get(name) || "").toString().trim();
     const lines = [
@@ -80,6 +88,15 @@ if (form) {
     const whatsappBusinessNumber = "6285643017352";
 const url = "https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(lines.join("\n"));
 
-window.location.href = url;
-  });
+if (whatsappWindow) {
+  whatsappWindow.location.href = url;
+} else {
+  const whatsappFallback = document.querySelector("#booking-whatsapp-fallback");
+
+  if (whatsappFallback) {
+    whatsappFallback.href = url;
+    whatsappFallback.hidden = false;
+  } else {
+    window.location.href = url;
+  }
 }
