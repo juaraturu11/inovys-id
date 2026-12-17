@@ -78,7 +78,8 @@ if (form) {
     }
     lines.push("", "Mohon informasi ketersediaan jadwal dan estimasi harga. Terima kasih.");
     const whatsappBusinessNumber = "6285643017352";
-    const url = "https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(lines.join("\n"));
-    window.open(url, "_blank", "noopener");
+const url = "https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(lines.join("\n"));
+
+window.location.href = url;
   });
 }
