@@ -35,12 +35,7 @@ if (form) {
       "Tanggal acara: " + (data.get("date") || "Belum ditentukan"),
       "Detail: " + (data.get("notes") || "-")
     ].join("\n");
-    // Ganti nomor di bawah dengan nomor WhatsApp bisnis Inovy's.id sebelum dipublikasikan.
-    const whatsappBusinessNumber = "";
-    if (!whatsappBusinessNumber) {
-      alert("Tampilan formulir sudah berfungsi. Nomor WhatsApp bisnis perlu ditambahkan oleh admin sebelum pesan dapat dikirim.");
-      return;
-    }
+    const whatsappBusinessNumber = "6285643017352";
     window.open("https://wa.me/" + whatsappBusinessNumber + "?text=" + encodeURIComponent(message), "_blank", "noopener");
   });
 }
